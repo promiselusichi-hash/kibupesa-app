@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b8f3a" />
+    <title>KIBUPESA</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section id="loginScreen" class="screen active">
+        <div class="login-card card">
+          <div class="brand-mark">KP</div>
+          <h1>KIBUPESA</h1>
+          <p>Enter your PIN to continue</p>
+          <div class="pin-dots" id="pinDots" aria-label="PIN entry"></div>
+          <input id="pinInput" class="sr-only" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" />
+          <div class="keypad" id="keypad">
+            <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+            <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+            <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+            <button data-action="clear" aria-label="Clear">C</button><button data-key="0">0</button><button data-action="delete" aria-label="Delete">⌫</button>
+          </div>
+          <p id="loginError" class="error" role="alert"></p>
+        </div>
+      </section>
+
+      <section id="dashboardScreen" class="screen">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Good day</p>
+            <h1>KIBUPESA</h1>
+          </div>
+          <button id="logoutButton" class="icon-button" aria-label="Log out">↪</button>
+        </header>
+
+        <div class="dashboard">
+          <section class="balance-card">
+            <div>
+              <p>Available balance</p>
+              <h2 id="balanceText">Ksh 5,000.00</h2>
+            </div>
+            <span class="wallet-icon">▰</span>
+          </section>
+
+          <section>
+            <h3>Quick actions</h3>
+            <div class="actions-grid">
+              <button class="action" data-action="send"><span>↗</span><b>Send Money</b></button>
+              <button class="action" data-action="airtime"><span>☎</span><b>Airtime</b></button>
+              <button class="action" data-action="withdraw"><span>🏧</span><b>Withdraw</b></button>
+              <button class="action" data-action="offers"><span>✦</span><b>Offers</b></button>
+            </div>
+          </section>
+
+          <section class="transactions-section">
+            <div class="section-heading">
+              <h3>Recent transactions</h3>
+              <button id="clearHistory" class="text-button">Clear</button>
+            </div>
+            <div id="transactions" class="transactions"></div>
+          </section>
+        </div>
+      </section>
+
+      <div id="modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-sheet card" role="dialog" aria-modal="true">
+          <div class="modal-header">
+            <h2 id="modalTitle"></h2>
+            <button id="closeModal" class="icon-button" aria-label="Close">×</button>
+          </div>
+          <form id="transactionForm"></form>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status"></div>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
